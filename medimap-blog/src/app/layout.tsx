@@ -38,6 +38,8 @@ export const metadata: Metadata = {
     google: "PHHfi6PtKyOBdqwbUTsFMYCDt4pUiKZU_hH7sKsThFs",
     other: {
       "naver-site-verification": "de48a01a6a44a45a2540c6b0a658b0b2251ce08f",
+      // 2026-11-21 — Meta 비즈니스 포트폴리오(위써클) 도메인 인증. 인증 후에도 유지
+      "facebook-domain-verification": "dw0wcuy26h8ldcewljbukfcjnr0ntl",
     },
   },
 };
