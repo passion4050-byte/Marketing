@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Send, AlertCircle } from "lucide-react";
 import { InquirySuccessModal } from "./InquirySuccessModal";
+import { trackGenerateLead } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -41,6 +42,7 @@ export function ContactInquiryForm() {
         throw new Error(humanizeError(data.error, res.status));
       }
       setStatus("success");
+      trackGenerateLead("contact");
       setName("");
       setCompany("");
       setPhone("");

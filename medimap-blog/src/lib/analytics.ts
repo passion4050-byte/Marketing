@@ -27,9 +27,28 @@ export function track(eventName: string, params: GtagEventParams = {}): void {
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined) clean[k] = v;
   }
-  // dataLayer.push 는 GTM 과 gtag.js 모두 호환되는 표준 인터페이스
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: eventName, ...clean });
+  // 🔴 R210 — GTM 제거 후 `dataLayer.push({event})` 는 gtag.js 가 무시한다(GTM 전용 형식).
+  //   그래서 cta_click 등 모든 커스텀 이벤트가 GA4 에 0건이었다. gtag('event') 로 보낸다.
+  //   window.gtag 는 GoogleAnalytics.tsx 의 ga4-init 스크립트가 정의한다.
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, clean);
+  }
+}
+
+export type ContactChannel = "whatsapp" | "line" | "kakao";
+
+/** 메신저(상담) 링크 클릭 — GA4 `contact_click`. */
+export function trackContactClick(channel: ContactChannel, linkUrl: string): void {
+  track("contact_click", {
+    channel,
+    link_url: linkUrl,
+    page_path: typeof window !== "undefined" ? window.location.pathname : undefined,
+  });
+}
+
+/** 문의 폼 제출 성공 — GA4 권장 이벤트 `generate_lead`. */
+export function trackGenerateLead(formId: string): void {
+  track("generate_lead", { form_id: formId });
 }
 
 export function trackCtaClick(

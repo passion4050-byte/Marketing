@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { ContactClickTracker } from "@/components/ContactClickTracker";
 import { PublicChrome } from "@/components/PublicChrome";
 import { FloatingInquiryButton } from "@/components/FloatingInquiryButton";
 import { siteConfig } from "@/lib/site";
@@ -97,6 +98,7 @@ export default function RootLayout({
         </PublicChrome>
         <FloatingInquiryButton />
         <GoogleAnalytics measurementId={siteConfig.ga} gtmId={siteConfig.gtm} />
+        <ContactClickTracker />
       </body>
     </html>
   );

@@ -60,7 +60,7 @@ export default async function HomePage() {
       <main className="bg-[#FAFAF7] text-stone-900">
         {/* === Masthead === */}
         <section className="border-b border-stone-200/70">
-          <div className="mx-auto w-full max-w-[1280px] px-6 pt-14 pb-12 md:pt-20 md:pb-16 lg:px-10">
+          <div className="mx-auto w-full max-w-[1280px] px-6 pt-8 pb-12 md:pt-20 md:pb-16 lg:px-10">
             {/* Meta bar */}
             <div className="flex items-baseline justify-between border-b border-stone-300 pb-4 text-[10px] font-semibold uppercase tracking-[0.32em] text-stone-500">
               <div className="flex items-center gap-3">
@@ -73,28 +73,37 @@ export default async function HomePage() {
             </div>
 
             {/* Hero grid */}
-            <div className="mt-12 grid gap-10 md:gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+            <div className="mt-8 grid gap-10 md:mt-12 md:gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
               {/* Left — big statement */}
               <div>
-                <h1 className="text-[40px] font-black leading-[1.05] tracking-[-0.025em] text-stone-950 md:text-[54px] xl:text-[62px]">
-                  검색이 검색을
-                  <br className="hidden xl:block" />
-                  <span className="xl:hidden"> </span>
-                  벗어난 시대,
+                {/* R210 — 첫 화면에서 "무엇을 하는 곳인지" 가 바로 보이게. 추상 카피는 착지 10초 이탈 57% */}
+                <h1 className="break-keep text-[34px] font-black leading-[1.15] tracking-[-0.025em] text-stone-950 md:text-[54px] xl:text-[62px]">
+                  AI 검색에 인용되는
                   <br />
-                  <span className="font-serif italic font-normal text-stone-500">병원이 남기는 문장.</span>
+                  병원 콘텐츠를 만듭니다.
+                  <br />
+                  <span className="font-serif italic font-normal text-stone-500">의료법 검수까지 함께.</span>
                 </h1>
-                <p className="mt-8 max-w-xl text-[15px] leading-[1.75] text-stone-600">
-                  위서클은 의료법을 통과한 병원 콘텐츠를 편집·발행합니다. 광고 트래픽이 아니라 AI 검색이 인용하는 신뢰 자산을 만듭니다.
+                <p className="mt-6 max-w-xl break-keep text-[15px] leading-[1.75] text-stone-600 md:mt-8">
+                  ChatGPT·Gemini·네이버에서 병원이 언급되도록 글을 기획·발행하고, 의료광고법(56조) 기준으로 검수합니다.
                 </p>
 
                 {/* Editorial CTA row */}
-                <div className="mt-10 flex flex-wrap items-center gap-4">
+                <div className="mt-8 flex flex-wrap items-center gap-4 md:mt-10">
+                  <a
+                    href={kakaoTrackHrefSelf()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-3 border border-stone-900 bg-stone-900 px-6 py-4 text-white transition hover:bg-stone-800 active:scale-[0.98]"
+                  >
+                    <span className="text-sm font-bold tracking-tight">카카오톡 무료 상담</span>
+                    <ArrowUpRight size={16} strokeWidth={2} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
                   <Link
                     href="/with-partners"
-                    className="group inline-flex items-center gap-3 border border-stone-900 bg-stone-900 px-6 py-4 text-white transition hover:bg-stone-800"
+                    className="group inline-flex items-center gap-3 border border-stone-900 px-6 py-4 text-stone-900 transition hover:bg-stone-100"
                   >
-                    <span className="text-sm font-bold tracking-tight">파트너 콘텐츠 아카이브</span>
+                    <span className="text-sm font-bold tracking-tight">파트너 콘텐츠 보기</span>
                     <ArrowUpRight size={16} strokeWidth={2} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                   <Link
