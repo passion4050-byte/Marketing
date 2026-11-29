@@ -31,7 +31,10 @@ export const siteConfig = {
     //   WhatsApp 821083787555 · LINE @797evedh 는 하늘안과 연결 계정(CS 인박스로 수신).
     //   LINE 은 기존 개인 계정(~passion4050)에서 하늘안과 공식 @797evedh 로 교체.
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "https://wa.me/821083787555",
-    line: process.env.NEXT_PUBLIC_LINE || "https://line.me/R/ti/p/@797evedh",
+    // 🔴 2026-11-29 — Vercel NEXT_PUBLIC_LINE env 가 옛 개인계정(~passion4050)으로 스테일
+    //   라이브 노출 확인(ja/contact x-vercel-cache HIT). env 접근 불가 → env 의존을 제거해
+    //   하늘안과 공식계정으로 고정(국내=카카오 / 일본·대만=LINE / 영어권=WhatsApp 통일).
+    line: "https://line.me/R/ti/p/@797evedh",
     naverPlace: "https://map.naver.com/p/search/%EB%A9%94%EB%94%94%EB%A7%B5/place/1091694610?c=15.00,0,0,0,dh&placePath=/home?bk_query=%EB%A9%94%EB%94%94%EB%A7%B5&entry=bmp&from=map&fromPanelNum=2&timestamp=202605242051&locale=ko&svcName=map_pcv5&searchText=%EB%A9%94%EB%94%94%EB%A7%B5",
     phone: process.env.NEXT_PUBLIC_PHONE || "02-0000-0000",
     medimapMain: "https://medi-map.co.kr",
