@@ -271,11 +271,11 @@ export default async function PartnerPostPage({ params }: PageProps) {
               Consultation · {post.tenant_name}
             </div>
             <h3 className="mt-4 font-serif text-[26px] italic leading-tight text-stone-900 md:text-[28px]" style={{ wordBreak: "keep-all" }}>
-              &ldquo;내 경우엔 비용이 얼마일까?&rdquo;
+              &ldquo;내 경우엔 어떻게 접근하면 좋을까?&rdquo;
             </h3>
             <p className="mt-3 max-w-md text-[14.5px] leading-[1.75] text-stone-600 md:text-[14px]" style={{ wordBreak: "keep-all" }}>
-              검사 결과와 시술 방식에 따라 금액이 달라집니다. {post.tenant_name} 상담으로 예상 비용과
-              회복 기간을 확인해 보세요. <b className="text-stone-800">무료이며 예약 의무는 없습니다.</b>
+              증상과 상태에 따라 접근이 달라집니다. {post.tenant_name} 상담으로 지금 상태와
+              다음 단계를 확인해 보세요. <b className="text-stone-800">무료이며 예약 의무는 없습니다.</b>
             </p>
           </div>
           {/*
@@ -290,7 +290,7 @@ export default async function PartnerPostPage({ params }: PageProps) {
             rel={TRACK_LINK_REL}
             className="group flex min-h-[58px] items-center justify-between gap-4 border border-stone-900 bg-stone-900 px-5 text-white transition active:bg-stone-800 md:px-6 md:py-5"
           >
-            <span className="text-[15px] font-bold tracking-tight md:text-sm">카카오톡으로 비용 문의</span>
+            <span className="text-[15px] font-bold tracking-tight md:text-sm">카카오톡으로 상담 문의</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden>
               <path stroke="currentColor" d="M7 17L17 7" />
               <path stroke="currentColor" d="M7 7h10v10" />
