@@ -23,12 +23,15 @@ export const siteConfig = {
     // Round 167 (2026-08-20) — 카카오 정본을 오픈채팅으로 이전 (사용자 지시).
     //   shortlinks 294행 DB 교체 완료 — 이 값은 partner_slug 없는 경우의 폴백.
     kakao: "https://open.kakao.com/o/sKsVE9Wg",
-    // 해외(en/ja/zh)용 상담 채널.
+    // 해외(en/ja/zh/대만)용 상담 채널 — 하늘안과 연결 계정(국제진료팀 운영).
     // 🔴 Round 146 — fallback 이 placeholder(https://line.me/)라서 env 미주입/ISR 스테일
     //   경로에서 **죽은 링크가 라이브에 노출**됐음(contact ×3 실측). fallback 자체를
     //   실계정으로 교체 — env 가 있으면 그 값, 없어도 절대 placeholder 가 안 나감.
+    // 🔴 2026-11-29 — CTA 채널 통일: 국내=카카오 / 일본·대만=LINE / 영어권=WhatsApp.
+    //   WhatsApp 821083787555 · LINE @797evedh 는 하늘안과 연결 계정(CS 인박스로 수신).
+    //   LINE 은 기존 개인 계정(~passion4050)에서 하늘안과 공식 @797evedh 로 교체.
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "https://wa.me/821083787555",
-    line: process.env.NEXT_PUBLIC_LINE || "https://line.me/ti/p/~passion4050",
+    line: process.env.NEXT_PUBLIC_LINE || "https://line.me/R/ti/p/@797evedh",
     naverPlace: "https://map.naver.com/p/search/%EB%A9%94%EB%94%94%EB%A7%B5/place/1091694610?c=15.00,0,0,0,dh&placePath=/home?bk_query=%EB%A9%94%EB%94%94%EB%A7%B5&entry=bmp&from=map&fromPanelNum=2&timestamp=202605242051&locale=ko&svcName=map_pcv5&searchText=%EB%A9%94%EB%94%94%EB%A7%B5",
     phone: process.env.NEXT_PUBLIC_PHONE || "02-0000-0000",
     medimapMain: "https://medi-map.co.kr",

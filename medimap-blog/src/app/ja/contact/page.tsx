@@ -112,7 +112,7 @@ export default function JaContactPage() {
           <div className="flex flex-col justify-center gap-4 rounded-none bg-stone-950 p-8 text-white">
             <div className="text-lg font-bold">最も早い連絡方法</div>
             <p className="text-sm text-stone-300">韓国営業時間（KST）内にWhatsApp・LINEで返信します。</p>
-            <ContactButtons waLabel="WhatsApp" lineLabel="LINE" />
+            <ContactButtons lang="ja" waLabel="WhatsApp" lineLabel="LINE" />
           </div>
         </div>
       </section>
