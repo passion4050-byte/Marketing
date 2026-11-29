@@ -176,7 +176,7 @@ export default function GuidePage() {
                   <ArrowUpRight size={16} strokeWidth={2} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
                 <Link
-                  href="/contact"
+                  href="/contact#inquiry"
                   className="group inline-flex items-center justify-between gap-4 border border-stone-300 bg-white px-6 py-5 text-stone-900 transition hover:border-stone-900"
                 >
                   <span className="text-sm font-bold tracking-tight">서면 제휴 문의</span>
