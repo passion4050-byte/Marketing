@@ -14,6 +14,9 @@ const nextConfig = {
       { protocol: "https", hostname: "image.pollinations.ai" },
       { protocol: "https", hostname: "gifopyowyankfsfghhdi.supabase.co" },
       { protocol: "https", hostname: "*.supabase.co" },
+      // 파트너 병원 자체 이미지 호스트(해당 병원 승인하에 사용) — 모우림의원
+      { protocol: "https", hostname: "www.mowoolim.com" },
+      { protocol: "https", hostname: "mowoolim.com" },
     ],
     // Round 170 (2026-08-21) - bypass Vercel Image Optimization.
     //   /_next/image returned 402 PAYMENT_REQUIRED for ALL requests
