@@ -59,7 +59,7 @@ export function CTABlock({
   const desc =
     description ??
     (isPartner
-      ? `${partnerName ?? "파트너 병원"}에 직접 물어보세요. 비용·예약·시술 적합 여부까지, 카카오톡으로 무료 안내합니다.`
+      ? `${partnerName ?? "파트너 병원"}에 직접 물어보세요. 증상·예약·시술 적합 여부까지, 카카오톡으로 무료 안내합니다.`
       : "AI 검색 시대의 의료 마케팅, 위서클 파트너십 팀이 카카오톡으로 안내합니다.");
   const btnLabel = isPartner
     ? `${partnerName ?? "병원"}에 물어보기`

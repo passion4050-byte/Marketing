@@ -53,8 +53,8 @@ export function FloatingInquiryButton() {
         className={BTN_CLASS}
       >
         <MessageCircle size={14} strokeWidth={2} />
-        <span className="hidden sm:inline">카카오톡 비용 문의</span>
-        <span className="sm:hidden">비용 문의</span>
+        <span className="hidden sm:inline">카카오톡 상담 문의</span>
+        <span className="sm:hidden">상담 문의</span>
       </a>
     );
   }

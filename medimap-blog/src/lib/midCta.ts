@@ -55,16 +55,16 @@ export function buildKoMidCta(opts: {
 <aside class="not-prose my-10 border border-stone-300 bg-white px-5 py-6 sm:px-7 sm:py-7">
   <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-stone-500">CONSULTATION</p>
   <p class="mt-3 text-[19px] font-black leading-snug tracking-tight text-stone-950 sm:text-[21px]" style="word-break:keep-all">
-    제 경우엔 비용이 얼마나 나올까요?
+    제 경우엔 어떻게 접근하면 좋을까요?
   </p>
   <p class="mt-2.5 text-[14px] leading-relaxed text-stone-600" style="word-break:keep-all">
-    검사 결과와 시술 방식에 따라 금액이 달라집니다. ${who}상담으로 예상 비용과 회복 기간을
+    증상과 상태에 따라 접근이 달라집니다. ${who}상담으로 지금 상태와 다음 단계를
     확인해 보세요.
   </p>
   <a href="${opts.href}" target="_blank" rel="noopener noreferrer"
      style="color:#ffffff;text-decoration:none"
      class="mt-5 flex min-h-[54px] w-full items-center justify-center gap-2 bg-stone-950 px-5 text-[15px] font-bold !text-white !no-underline transition hover:bg-stone-800 active:bg-stone-800">
-    카카오톡으로 비용 문의
+    카카오톡으로 상담 문의
   </a>
   <p class="mt-3 text-center text-[12px] text-stone-500">
     무료 상담 · 24시간 내 답변 · 예약 의무 없음
