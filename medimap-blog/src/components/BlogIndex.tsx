@@ -87,7 +87,7 @@ export function BlogIndex({ posts, categories }: Props) {
       {!active && featured && (
         <Link
           href={`/blog/${encodeURIComponent(featured.slug)}`}
-          className="group mt-12 grid gap-6 overflow-hidden rounded-none border border-line/70 bg-white p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-stone-300 md:grid-cols-[1.4fr_1fr] md:p-8"
+          className="group mt-12 grid gap-6 overflow-hidden rounded-none border border-line/70 bg-white p-6 transition-[transform,box-shadow,border-color,background-color,color,opacity] duration-200 ease-out hover:-translate-y-0.5 hover:border-stone-300 md:grid-cols-[1.4fr_1fr] md:p-8"
         >
           <div>
             <div className="flex items-center gap-1.5">

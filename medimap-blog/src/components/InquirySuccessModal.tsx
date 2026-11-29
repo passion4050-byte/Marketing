@@ -89,7 +89,7 @@ export function InquirySuccessModal({
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            className="mt-6 inline-flex w-full items-center justify-center rounded-pill bg-gradient-to-r from-brand to-accent px-6 py-3 text-[14px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5"
+            className="mt-6 inline-flex w-full items-center justify-center border border-stone-900 bg-stone-900 px-6 py-3.5 text-[14px] font-bold text-white transition-[background-color] duration-200 hover:bg-stone-800 active:scale-[0.99]"
           >
             확인
           </button>

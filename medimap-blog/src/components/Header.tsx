@@ -93,7 +93,7 @@ export function Header() {
           }`}
         />
         <nav
-          className={`fixed inset-x-0 top-16 z-40 border-b border-stone-200/70 bg-[#FAFAF7] p-6 transition-all duration-200 ${
+          className={`fixed inset-x-0 top-16 z-40 border-b border-stone-200/70 bg-[#FAFAF7] p-6 transition-[transform,box-shadow,border-color,background-color,color,opacity] duration-200 ${
             open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
           }`}
           aria-label="모바일 메뉴"
