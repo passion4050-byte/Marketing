@@ -70,17 +70,17 @@
     @apply inline-flex items-center rounded-pill border border-line/80 bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-muted;
   }
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-pill bg-brand px-6 py-3 text-base font-semibold text-white shadow-cta transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-glow active:translate-y-0;
+    @apply inline-flex items-center gap-2 rounded-pill bg-brand px-6 py-3 text-base font-semibold text-white shadow-cta transition-[transform,box-shadow,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-glow active:translate-y-0;
   }
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-pill border border-line bg-white px-6 py-3 text-base font-semibold text-ink-muted transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-200 hover:bg-surface-hover hover:text-ink active:translate-y-0;
+    @apply inline-flex items-center gap-2 rounded-pill border border-line bg-white px-6 py-3 text-base font-semibold text-ink-muted transition-[transform,box-shadow,border-color,background-color,color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-200 hover:bg-surface-hover hover:text-ink active:translate-y-0;
   }
   .btn-ghost {
     @apply inline-flex items-center gap-2 rounded-pill px-4 py-2 text-sm font-semibold text-ink-muted transition hover:bg-surface-hover hover:text-brand;
   }
 
   .card-base {
-    @apply rounded-card border border-line/70 bg-white shadow-soft transition-all duration-200 ease-out;
+    @apply rounded-card border border-line/70 bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-200 ease-out;
   }
   .card-hover {
     @apply hover:-translate-y-0.5 hover:border-brand-100 hover:shadow-card;
