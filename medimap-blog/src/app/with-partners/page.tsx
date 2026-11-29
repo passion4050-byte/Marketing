@@ -103,55 +103,64 @@ export default async function WithPartnersHubPage() {
             };
             const num = String(i + 1).padStart(2, "0");
 
-            return (
-              <li key={cat.slug} className="group relative">
-                <Link
-                  href={`/with-partners/${cat.slug}`}
-                  className="grid grid-cols-[64px_1fr_auto] items-center gap-6 py-8 transition md:grid-cols-[88px_minmax(0,1fr)_minmax(0,240px)_auto] md:gap-10 md:py-10"
+            // R214 — 빈 진료과(성형외과·치과·내과)는 "0 posts"로 깨져 보이지 않게:
+            //   링크·화살표를 빼고 흐린 '준비 중' 상태로 둔다(빈 페이지 유도 방지).
+            const rowInner = (
+              <>
+                {/* Numeral */}
+                <span
+                  className={`font-serif text-4xl font-light tabular-nums leading-none transition md:text-5xl ${isEmpty ? "text-stone-300" : "text-stone-400 group-hover:text-stone-900"}`}
                 >
-                  {/* Numeral */}
-                  <span className="font-serif text-4xl font-light tabular-nums leading-none text-stone-400 transition group-hover:text-stone-900 md:text-5xl">
-                    {num}
-                  </span>
+                  {num}
+                </span>
 
-                  {/* Title + subtitle */}
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-stone-500">
-                      {copy.overline}
-                    </div>
-                    <div className="mt-1.5 flex items-baseline gap-3">
-                      <h3 className="text-2xl font-bold tracking-tight text-stone-950 transition group-hover:text-stone-900 md:text-[28px]">
-                        {cat.ko}
-                      </h3>
-                    </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-stone-500">
-                      {copy.subtitle}
-                    </p>
+                {/* Title + subtitle */}
+                <div className="min-w-0">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-stone-500">
+                    {copy.overline}
                   </div>
-
-                  {/* Cover preview — desktop only */}
-                  <div className="hidden md:block">
-                    {cover ? (
-                      <div className="relative aspect-[3/2] w-full overflow-hidden rounded-sm bg-stone-100 transition duration-500 group-hover:scale-[1.02]">
-                        <Image
-                          src={cover}
-                          alt={`${cat.ko} 파트너 병원 콘텐츠`}
-                          fill
-                          sizes="240px"
-                          className="object-cover transition duration-700 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex aspect-[3/2] w-full items-center justify-center rounded-sm border border-dashed border-stone-200 bg-stone-50 text-[10px] font-semibold uppercase tracking-widest text-stone-400">
-                        Coming soon
-                      </div>
-                    )}
+                  <div className="mt-1.5 flex items-baseline gap-3">
+                    <h3
+                      className={`text-2xl font-bold tracking-tight transition md:text-[28px] ${isEmpty ? "text-stone-400" : "text-stone-950 group-hover:text-stone-900"}`}
+                    >
+                      {cat.ko}
+                    </h3>
                   </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-stone-500">
+                    {copy.subtitle}
+                  </p>
+                </div>
 
-                  {/* Count + arrow */}
+                {/* Cover preview — desktop only */}
+                <div className="hidden md:block">
+                  {cover ? (
+                    <div className="relative aspect-[3/2] w-full overflow-hidden rounded-sm bg-stone-100 transition duration-500 group-hover:scale-[1.02]">
+                      <Image
+                        src={cover}
+                        alt={`${cat.ko} 파트너 병원 콘텐츠`}
+                        fill
+                        sizes="240px"
+                        className="object-cover transition duration-700 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex aspect-[3/2] w-full items-center justify-center rounded-sm border border-dashed border-stone-200 bg-stone-50 text-[10px] font-semibold uppercase tracking-widest text-stone-400">
+                      Coming soon
+                    </div>
+                  )}
+                </div>
+
+                {/* Count + arrow (활성) / 준비 중 상태 (빈 진료과) */}
+                {isEmpty ? (
+                  <div className="flex justify-end">
+                    <span className="whitespace-nowrap rounded-full border border-stone-200 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-400">
+                      준비 중
+                    </span>
+                  </div>
+                ) : (
                   <div className="flex flex-col items-end gap-2">
                     <div className="flex items-baseline gap-1">
-                      <span className={`text-2xl font-black tabular-nums leading-none ${isEmpty ? "text-stone-300" : "text-stone-950"}`}>
+                      <span className="text-2xl font-black tabular-nums leading-none text-stone-950">
                         {count}
                       </span>
                       <span className="text-[10px] font-bold uppercase tracking-widest text-stone-400">
@@ -164,7 +173,24 @@ export default async function WithPartnersHubPage() {
                       className="text-stone-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-stone-900"
                     />
                   </div>
-                </Link>
+                )}
+              </>
+            );
+
+            const rowGrid =
+              "grid grid-cols-[64px_1fr_auto] items-center gap-6 py-8 md:grid-cols-[88px_minmax(0,1fr)_minmax(0,240px)_auto] md:gap-10 md:py-10";
+
+            return (
+              <li key={cat.slug} className="group relative">
+                {isEmpty ? (
+                  <div className={rowGrid} aria-label={`${cat.ko} — 콘텐츠 준비 중`}>
+                    {rowInner}
+                  </div>
+                ) : (
+                  <Link href={`/with-partners/${cat.slug}`} className={`${rowGrid} transition`}>
+                    {rowInner}
+                  </Link>
+                )}
               </li>
             );
           })}
