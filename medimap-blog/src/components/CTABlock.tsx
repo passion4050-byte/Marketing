@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { TrackedLink } from "./TrackedLink";
 import { kakaoTrackHrefContent, kakaoTrackHrefSelf } from "@/lib/ctaLink";
@@ -86,22 +87,37 @@ export function CTABlock({
             </p>
           )}
         </div>
-        <TrackedLink
-          href={kakao}
-          target="_blank"
-          rel="noopener noreferrer"
-          trackChannel="kakao"
-          trackSource={utmSource}
-          trackCampaign={utmCampaign}
-          kakaoMedium="cta"
-          className="group inline-flex items-center justify-between gap-4 border border-stone-900 bg-stone-900 px-6 py-5 text-white transition hover:bg-stone-800"
-        >
-          <span className="text-sm font-bold tracking-tight">{btnLabel}</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden>
-            <path stroke="currentColor" d="M7 17L17 7" />
-            <path stroke="currentColor" d="M7 7h10v10" />
-          </svg>
-        </TrackedLink>
+        <div className="flex flex-col gap-3">
+          <TrackedLink
+            href={kakao}
+            target="_blank"
+            rel="noopener noreferrer"
+            trackChannel="kakao"
+            trackSource={utmSource}
+            trackCampaign={utmCampaign}
+            kakaoMedium="cta"
+            className="group inline-flex items-center justify-between gap-4 border border-stone-900 bg-stone-900 px-6 py-5 text-white transition hover:bg-stone-800"
+          >
+            <span className="text-sm font-bold tracking-tight">{btnLabel}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden>
+              <path stroke="currentColor" d="M7 17L17 7" />
+              <path stroke="currentColor" d="M7 7h10v10" />
+            </svg>
+          </TrackedLink>
+          {/* 자사(B2B) 글에만 서면 문의 보조 경로 — 파트너(환자) 글은 카카오 단일 유지 */}
+          {!isPartner && (
+            <Link
+              href="/contact#inquiry"
+              className="group inline-flex items-center justify-between gap-4 border border-stone-300 bg-white px-6 py-5 text-stone-900 transition-[border-color] hover:border-stone-900"
+            >
+              <span className="text-sm font-bold tracking-tight">서면 제휴 문의</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden>
+                <path stroke="currentColor" d="M7 17L17 7" />
+                <path stroke="currentColor" d="M7 7h10v10" />
+              </svg>
+            </Link>
+          )}
+        </div>
       </div>
     </aside>
   );

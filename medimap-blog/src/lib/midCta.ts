@@ -55,7 +55,7 @@ export function buildKoMidCta(opts: {
 <aside class="not-prose my-10 border border-stone-300 bg-white px-5 py-6 sm:px-7 sm:py-7">
   <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-stone-500">CONSULTATION</p>
   <p class="mt-3 text-[19px] font-black leading-snug tracking-tight text-stone-950 sm:text-[21px]" style="word-break:keep-all">
-    내 눈 상태에선 비용이 얼마일까요?
+    제 경우엔 비용이 얼마나 나올까요?
   </p>
   <p class="mt-2.5 text-[14px] leading-relaxed text-stone-600" style="word-break:keep-all">
     검사 결과와 시술 방식에 따라 금액이 달라집니다. ${who}상담으로 예상 비용과 회복 기간을
