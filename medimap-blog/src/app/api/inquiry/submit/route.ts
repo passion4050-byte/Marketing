@@ -90,5 +90,79 @@ export async function POST(req: Request) {
     );
   }
 
+  // WECIRCLE-CS 연동: wecircle.co.kr 유입 문의를 WECIRCLE-CS 인박스(intake)로도 보낸다.
+  // best-effort — 실패해도 사용자 제출(위 admin 패널 저장)은 성공으로 응답한다.
+  await forwardToWecircleCs({
+    host: hostOf(referer),
+    contact_name,
+    org_name,
+    phone,
+    email,
+    message,
+    page: referer,
+  });
+
   return NextResponse.json({ ok: true, id: result.id }, { status: 201 });
+}
+
+const WECIRCLE_CS_INTAKE_URL =
+  process.env.WECIRCLE_CS_INTAKE_URL ||
+  "https://ceedguihmrhmgfqbmute.supabase.co/functions/v1/intake";
+const WECIRCLE_CS_CLINIC = process.env.WECIRCLE_CS_CLINIC || "wecircle";
+const WECIRCLE_CS_ORIGIN =
+  process.env.WECIRCLE_CS_ORIGIN || "https://wecircle.co.kr";
+
+function hostOf(u: string | undefined): string | null {
+  if (!u) return null;
+  try {
+    return new URL(u).host.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+async function forwardToWecircleCs(input: {
+  host: string | null;
+  contact_name: string;
+  org_name: string;
+  phone?: string;
+  email?: string;
+  message: string;
+  page?: string;
+}): Promise<void> {
+  // wecircle.co.kr(및 www) 에서 온 문의만 연동 — 다른 파트너 사이트는 제외.
+  if (!input.host || !/(^|\.)wecircle\.co\.kr$/.test(input.host)) return;
+  if (!WECIRCLE_CS_INTAKE_URL) return;
+  if (!input.email && !input.phone) return;
+
+  const message = input.org_name
+    ? `[${input.org_name}]\n${input.message}`
+    : input.message;
+
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    await fetch(WECIRCLE_CS_INTAKE_URL, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        Origin: WECIRCLE_CS_ORIGIN,
+      },
+      body: JSON.stringify({
+        clinic: WECIRCLE_CS_CLINIC,
+        name: input.contact_name,
+        phone: input.phone,
+        email: input.email,
+        message,
+        page: input.page,
+      }),
+      signal: ctrl.signal,
+    }).finally(() => clearTimeout(timer));
+  } catch (err) {
+    // 연동 실패는 사용자 흐름을 막지 않는다. 로그만 남긴다.
+    console.error(
+      "wecircle-cs forward failed:",
+      err instanceof Error ? err.message : err,
+    );
+  }
 }
