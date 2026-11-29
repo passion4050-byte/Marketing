@@ -62,7 +62,8 @@ export function buildKoMidCta(opts: {
     확인해 보세요.
   </p>
   <a href="${opts.href}" target="_blank" rel="noopener noreferrer"
-     class="mt-5 flex min-h-[54px] w-full items-center justify-center gap-2 bg-stone-950 px-5 text-[15px] font-bold text-white transition active:bg-stone-800">
+     style="color:#ffffff;text-decoration:none"
+     class="mt-5 flex min-h-[54px] w-full items-center justify-center gap-2 bg-stone-950 px-5 text-[15px] font-bold !text-white !no-underline transition hover:bg-stone-800 active:bg-stone-800">
     카카오톡으로 비용 문의
   </a>
   <p class="mt-3 text-center text-[12px] text-stone-500">
