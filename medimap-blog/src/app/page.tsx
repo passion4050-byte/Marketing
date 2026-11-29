@@ -179,7 +179,7 @@ export default async function HomePage() {
                 num="01"
                 overline="AI Citation"
                 title="AI 검색이 인용할 수 있게"
-                body="Perplexity · ChatGPT · Gemini · Claude 가 실제로 인용할 수 있도록 Schema.org 구조화, FAQ, HowTo 로 발행합니다. 트래픽이 아니라 인용 횟수를 목표로 설계됩니다."
+                body="Perplexity · ChatGPT · Gemini · Claude 가 실제로 인용할 수 있도록 Schema.org 구조화, FAQ, HowTo 로 발행합니다. 인용 횟수를 목표로 설계합니다."
               />
               <PillarRow
                 num="02"
@@ -191,7 +191,7 @@ export default async function HomePage() {
                 num="03"
                 overline="Live Measurement"
                 title="발행 이후를 측정합니다"
-                body="발행 URL 의 AI 인용 빈도, 페이지뷰, 클릭 전환율을 한 화면에서 확인합니다. 감이 아니라 데이터로 다음 콘텐츠를 결정합니다."
+                body="발행 URL 의 AI 인용 빈도, 페이지뷰, 클릭 전환율을 한 화면에서 확인합니다. 데이터로 다음 콘텐츠를 결정합니다."
               />
             </ol>
           </div>

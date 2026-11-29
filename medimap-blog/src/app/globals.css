@@ -119,7 +119,7 @@
      /contact 는 필수 5필드라 첫 칸을 누르는 순간 확대되고, 이후 필드마다 좌우 스크롤이
      발생해 한 손 입력이 사실상 불가능했다. 모바일 16px + 48px 높이, 데스크톱은 기존 값 복원. */
   .form-input {
-    @apply w-full rounded-card border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-ink-subtle/70 transition focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand/15 md:py-2.5 md:text-sm;
+    @apply w-full rounded-none border border-stone-300 bg-white px-4 py-3 text-base text-stone-900 placeholder:text-stone-400 transition-[border-color,box-shadow] focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 md:py-2.5 md:text-sm;
     min-height: 48px;
   }
   @media (min-width: 768px) {

@@ -85,7 +85,7 @@ export function LoginForm({ from }: { from: string }) {
       <button
         type="submit"
         disabled={loading}
-        className="mt-2 w-full rounded-pill bg-gradient-to-r from-brand to-accent px-6 py-3 text-[14px] font-bold text-white shadow-cta transition-all duration-200 hover:-translate-y-0.5 hover:shadow-glow disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        className="mt-2 w-full rounded-pill bg-gradient-to-r from-brand to-accent px-6 py-3 text-[14px] font-bold text-white shadow-cta transition-[transform,box-shadow,border-color,background-color,color,opacity] duration-200 hover:-translate-y-0.5 hover:shadow-glow disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
       >
         {loading ? "확인 중…" : "로그인"}
       </button>

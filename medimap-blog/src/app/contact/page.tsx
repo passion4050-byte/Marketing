@@ -3,8 +3,11 @@ import { koAlternates } from "@/lib/hreflang";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Mail, MapPin } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
+import { ContactInquiryForm } from "@/components/ContactInquiryForm";
 import { breadcrumbLd } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
+import { getAllPosts } from "@/lib/posts";
+import { getAllPartnerPostMetas } from "@/lib/partners";
 
 // Round 111 v3 (2026-07-02) — Editorial contact page.
 
@@ -28,11 +31,11 @@ const CHANNELS = [
   },
   {
     num: "02",
-    overline: "Email",
-    title: "서면 문의",
-    body: "제안서 · 계약 조건 · 컴플라이언스 문서가 필요한 문의는 이메일이 편합니다. 영업일 1–2일 내 회신.",
-    ctaLabel: "메일 보내기",
-    href: "mailto:passion4050@gmail.com",
+    overline: "Form",
+    title: "온라인 문의",
+    body: "이름 · 연락처 · 내용만 남기면 위서클 파트너십 팀이 직접 확인합니다. 영업일 1–2일 내 회신.",
+    ctaLabel: "문의 작성",
+    href: "#inquiry",
     external: false,
     Icon: Mail,
   },
@@ -44,7 +47,12 @@ const HOURS = [
   { day: "일요일 · 공휴일", hours: "휴무" },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [blogPosts, partnerPosts] = await Promise.all([
+    getAllPosts(),
+    getAllPartnerPostMetas(),
+  ]);
+  const totalPosts = blogPosts.length + partnerPosts.length;
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "홈", href: "/" }, { name: "제휴 문의", href: "/contact" }])} />
@@ -73,7 +81,7 @@ export default function ContactPage() {
             </div>
             {/* Round 145c (감사 #21) — 실적 스트립: 신뢰 요소를 문의 진입점에 노출 */}
             <p className="mt-6 text-[12.5px] tracking-tight text-stone-500">
-              7개 진료과 파트너 아카이브 · 발행 콘텐츠 200편+ · 전 콘텐츠 의료광고법 검수
+              7개 진료과 파트너 아카이브 · 발행 콘텐츠 {totalPosts}편 · 전 콘텐츠 의료광고법 검수
             </p>
           </div>
         </section>
@@ -118,6 +126,32 @@ export default function ContactPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* Inline inquiry form → WECIRCLE-CS */}
+        <section id="inquiry" className="scroll-mt-24 border-b border-stone-200/70">
+          <div className="mx-auto w-full max-w-[1280px] px-6 py-20 md:py-24 lg:px-10">
+            <div className="mb-12 flex items-baseline justify-between border-b border-stone-300 pb-4">
+              <h2 className="text-xs font-bold uppercase tracking-[0.35em] text-stone-700">Inquiry</h2>
+              <span className="text-xs text-stone-500">영업일 1–2일 내 회신</span>
+            </div>
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+              <div className="lg:pt-2">
+                <h3 className="font-serif text-3xl italic leading-tight text-stone-900 md:text-[34px]">
+                  &ldquo;온라인으로 바로 남겨주세요.&rdquo;
+                </h3>
+                <p className="mt-5 max-w-sm text-[15px] leading-[1.75] text-stone-600">
+                  병원 · 의료기관 · 제휴 · 컴플라이언스 문의를 폼으로 접수합니다. 담당자가 확인 후 남겨주신 연락처로 회신합니다.
+                </p>
+                <p className="mt-6 text-[12.5px] leading-relaxed text-stone-500">
+                  빠른 상담은 카카오톡 채널이 가장 빠릅니다(평일 10:00–19:00 실시간).
+                </p>
+              </div>
+              <div className="min-w-0">
+                <ContactInquiryForm />
+              </div>
+            </div>
           </div>
         </section>
 

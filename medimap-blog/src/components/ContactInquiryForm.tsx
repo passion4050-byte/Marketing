@@ -62,7 +62,7 @@ export function ContactInquiryForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-none bg-white p-7 md:p-9"
+      className="rounded-none border border-stone-200 bg-white p-7 md:p-9"
     >
       <h3 className="text-2xl font-bold tracking-tight text-ink">문의하기</h3>
       <p className="mt-2 text-[14px] text-ink-muted">
@@ -149,7 +149,7 @@ export function ContactInquiryForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-pill bg-gradient-to-r from-brand to-accent px-6 py-3.5 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        className="mt-7 inline-flex w-full items-center justify-center gap-2 border border-stone-900 bg-stone-900 px-6 py-4 text-base font-bold text-white transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-stone-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "sending" ? "전송 중…" : "문의하기"}
         {status !== "sending" && <Send size={16} />}
