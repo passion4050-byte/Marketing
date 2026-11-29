@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 };
 
 const PRINCIPLES = [
-  { num: "01", overline: "Editorial", title: "광고가 아니라 편집.", body: "위서클은 병원의 진료 철학·시술 근거·환자 사례를 편집합니다. 노출을 사는 대신, 문장을 남깁니다." },
+  { num: "01", overline: "Editorial", title: "편집으로 콘텐츠를 만듭니다.", body: "위서클은 병원의 진료 철학·시술 근거·환자 사례를 글로 편집해 발행합니다. 검색과 AI 답변에 오래 남는 자산이 됩니다." },
   { num: "02", overline: "Compliance", title: "의료법이 먼저.", body: "9개 의료광고 룰을 자동 린트하고 전문의가 검수합니다. 병원의 이름을 걸 만한 문장만 발행됩니다." },
   { num: "03", overline: "AI Citation", title: "AI 가 인용할 수 있게.", body: "Perplexity · ChatGPT · Gemini · Claude 가 인용할 수 있도록 Schema.org 구조화, FAQ, HowTo 로 발행합니다." },
-  { num: "04", overline: "Measurement", title: "발행 이후를 측정합니다.", body: "AI 인용 빈도, 페이지뷰, 클릭 전환율을 한 화면에서 확인합니다. 감이 아니라 데이터로 다음 콘텐츠를 결정합니다." },
+  { num: "04", overline: "Measurement", title: "발행 이후를 측정합니다.", body: "AI 인용 빈도, 페이지뷰, 클릭 전환율을 한 화면에서 확인합니다. 데이터로 다음 콘텐츠를 결정합니다." },
 ];
 
 const TIMELINE = [

@@ -88,6 +88,19 @@ export default async function HomePage() {
                   ChatGPT·Gemini·네이버에서 병원이 언급되도록 글을 기획·발행하고, 의료광고법(56조) 기준으로 검수합니다.
                 </p>
 
+                {/* R211 — 어버브더폴드 신뢰 지표(실측만). 전환 전 "왜 믿나" 마찰 감소. */}
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] text-stone-600 md:mt-7">
+                  <span className="inline-flex items-baseline gap-1.5">
+                    <b className="font-serif text-xl font-normal tabular-nums text-stone-900">7</b> 개 진료과 파트너
+                  </span>
+                  <span className="hidden h-3 w-px bg-stone-300 sm:inline-block" aria-hidden />
+                  <span className="inline-flex items-baseline gap-1.5">
+                    <b className="font-serif text-xl font-normal tabular-nums text-stone-900">{totalPosts}</b> 편 발행
+                  </span>
+                  <span className="hidden h-3 w-px bg-stone-300 sm:inline-block" aria-hidden />
+                  <span>AI 인용 빈도 주간 리포트</span>
+                </div>
+
                 {/* Editorial CTA row */}
                 <div className="mt-8 flex flex-wrap items-center gap-4 md:mt-10">
                   <a
