@@ -199,6 +199,13 @@ export default async function WithPartnersHubPage() {
                 <span className="text-sm font-bold tracking-tight">카카오톡으로 상담 신청</span>
                 <ArrowUpRight size={18} strokeWidth={2} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
+              <Link
+                href="/contact#inquiry"
+                className="group mt-3 inline-flex w-full items-center justify-between gap-4 border border-stone-300 bg-white px-6 py-5 text-stone-900 transition-[border-color] hover:border-stone-900"
+              >
+                <span className="text-sm font-bold tracking-tight">서면 제휴 문의</span>
+                <ArrowUpRight size={18} strokeWidth={2} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
               <p className="mt-3 text-xs text-stone-500">
                 평일 10:00–19:00 · 위서클 파트너십 팀 응답
               </p>
