@@ -46,8 +46,7 @@ export function Footer() {
               overline="Contact"
               items={[
                 { label: "카카오톡 무료 상담", href: kakaoTrackHrefSelf(), external: true },
-                { label: "제휴 문의", href: "/contact" },
-                { label: "passion4050@gmail.com", href: "mailto:passion4050@gmail.com" },
+                { label: "제휴 문의", href: "/contact#inquiry" },
               ]}
             />
             <FooterColumn
