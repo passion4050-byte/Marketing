@@ -123,14 +123,13 @@ export function ContactInquiryForm() {
             className="form-input"
           />
         </Field>
-        <Field label="제목" htmlFor="subject" required>
+        <Field label="제목" htmlFor="subject">
           <input
             id="subject"
             type="text"
-            required
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="문의 제목을 입력해주세요"
+            placeholder="(선택) 문의 제목"
             className="form-input"
           />
         </Field>
