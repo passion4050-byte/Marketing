@@ -90,9 +90,9 @@ export async function POST(req: Request) {
     );
   }
 
-  // WECIRCLE-CS 연동: wecircle.co.kr 유입 문의를 WECIRCLE-CS 인박스(intake)로도 보낸다.
-  // best-effort — 실패해도 사용자 제출(위 admin 패널 저장)은 성공으로 응답한다.
-  await forwardToWecircleCs({
+  // 문의를 (1) WECIRCLE-CS 인박스 → 텔레그램, (2) 이메일 로 함께 보낸다.
+  // best-effort — 실패해도 사용자 제출(admin 패널 저장)은 성공으로 응답한다.
+  const notify = {
     host: hostOf(referer),
     contact_name,
     org_name,
@@ -100,9 +100,68 @@ export async function POST(req: Request) {
     email,
     message,
     page: referer,
-  });
+  };
+  await Promise.all([forwardToWecircleCs(notify), notifyEmail(notify)]);
 
   return NextResponse.json({ ok: true, id: result.id }, { status: 201 });
+}
+
+// ── 이메일 알림(Resend HTTP API, 의존성 없음) ──────────────────────────
+// 설정: RESEND_API_KEY(필수·없으면 no-op), INQUIRY_NOTIFY_EMAIL(수신처),
+//       INQUIRY_NOTIFY_FROM(발신 — 도메인 미검증 시 onboarding@resend.dev).
+const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
+const NOTIFY_EMAIL_TO =
+  process.env.INQUIRY_NOTIFY_EMAIL || "passion4050@gmail.com";
+const NOTIFY_EMAIL_FROM =
+  process.env.INQUIRY_NOTIFY_FROM || "WECIRCLE 문의 <onboarding@resend.dev>";
+
+async function notifyEmail(input: {
+  host: string | null;
+  contact_name: string;
+  org_name: string;
+  phone?: string;
+  email?: string;
+  message: string;
+  page?: string;
+}): Promise<void> {
+  if (!RESEND_API_KEY) return; // 키 없으면 비활성
+  if (input.host && !/(^|\.)wecircle\.co\.kr$/.test(input.host)) return;
+  const subject = `[위서클 문의] ${input.contact_name}${input.org_name ? " · " + input.org_name : ""}`;
+  const text = [
+    `이름: ${input.contact_name}`,
+    input.org_name ? `회사/병원: ${input.org_name}` : "",
+    input.phone ? `연락처: ${input.phone}` : "",
+    input.email ? `이메일: ${input.email}` : "",
+    input.page ? `유입: ${input.page}` : "",
+    "",
+    input.message,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        from: NOTIFY_EMAIL_FROM,
+        to: [NOTIFY_EMAIL_TO],
+        ...(input.email ? { reply_to: input.email } : {}),
+        subject,
+        text,
+      }),
+      signal: ctrl.signal,
+    }).finally(() => clearTimeout(timer));
+  } catch (err) {
+    console.error(
+      "inquiry email failed:",
+      err instanceof Error ? err.message : err,
+    );
+  }
 }
 
 const WECIRCLE_CS_INTAKE_URL =
