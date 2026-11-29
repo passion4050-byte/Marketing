@@ -54,7 +54,8 @@ export function Header() {
           ))}
           <LanguageSwitcher />
           <span className="mx-3 h-4 w-px bg-stone-300" aria-hidden />
-          <Link
+          {/* /r/* 는 외부(카카오)로 302 → Next Link 프리페치가 CORS 로 실패하므로 플레인 <a> */}
+          <a
             href={kakaoTrackHrefSelf()}
             className="group inline-flex items-center gap-2 border border-stone-900 bg-stone-900 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-stone-800"
             target="_blank"
@@ -65,7 +66,7 @@ export function Header() {
               <path stroke="currentColor" d="M7 17L17 7" />
               <path stroke="currentColor" d="M7 7h10v10" />
             </svg>
-          </Link>
+          </a>
         </nav>
 
         {/* Mobile trigger */}
@@ -119,7 +120,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Link
+          <a
             href={kakaoTrackHrefSelf()}
             target="_blank"
             rel="noopener noreferrer"
@@ -131,7 +132,7 @@ export function Header() {
               <path stroke="currentColor" d="M7 17L17 7" />
               <path stroke="currentColor" d="M7 7h10v10" />
             </svg>
-          </Link>
+          </a>
         </nav>
       </div>
     </header>
