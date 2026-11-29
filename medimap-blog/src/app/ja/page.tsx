@@ -148,7 +148,7 @@ export default async function JaHome() {
         <div className="bg-stone-950 px-8 py-14 text-center text-white md:px-16">
           <h2 className="text-3xl font-black tracking-tight md:text-4xl">AIに選ばれるクリニックへ。</h2>
           <p className="mx-auto mt-4 max-w-xl text-stone-300">20分の相談で、今どの競合がAIに引用されているかをお見せします。</p>
-          <ContactButtons waLabel="相談する" size="lg" className="mt-8 justify-center" />
+          <ContactButtons lang="ja" waLabel="相談する" lineLabel="LINEで相談" size="lg" className="mt-8 justify-center" />
         </div>
       </section>
     </>
