@@ -23,6 +23,10 @@
   body {
     @apply bg-surface text-ink antialiased;
     font-feature-settings: "tnum" on, "ss01" on;
+    /* 한글 개행 고도화: 어절(단어) 단위로만 줄바꿈 — 음절 중간 끊김 방지.
+       긴 영문/URL 은 overflow-wrap 으로 안전하게 넘긴다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
   /* Round 111 v4 (2026-07-02) — Editorial serif for italic accents.
      Fraunces is loaded from Google Fonts in layout.tsx.
@@ -39,6 +43,15 @@
   }
   h1, h2, h3, h4 {
     text-wrap: balance;
+  }
+  /* 본문 단락: 마지막 줄 고아 단어 방지(줄 배열 균형). */
+  p, li, dd, figcaption, blockquote {
+    text-wrap: pretty;
+  }
+  /* 코드·숫자열은 어절 규칙에서 제외(끊김/정렬 보존). */
+  code, pre, kbd, samp, .font-mono, .tabular-nums, [class*="tabular"] {
+    word-break: normal;
+    overflow-wrap: normal;
   }
   h2[id], h3[id] {
     scroll-margin-top: 96px;
