@@ -135,7 +135,7 @@ export default async function WithPartnersHubPage() {
                       <div className="relative aspect-[3/2] w-full overflow-hidden rounded-sm bg-stone-100 transition duration-500 group-hover:scale-[1.02]">
                         <Image
                           src={cover}
-                          alt=""
+                          alt={`${cat.ko} 파트너 병원 콘텐츠`}
                           fill
                           sizes="240px"
                           className="object-cover transition duration-700 group-hover:scale-[1.02]"
