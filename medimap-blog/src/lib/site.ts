@@ -21,8 +21,10 @@ export const siteConfig = {
     //   /r/k-* 숏링크 target 15행도 DB 에서 동기 교체 완료. 카카오 CTA 는 전부 이 링크.
     // Round 159 — 신규 비즈니스채널 (구 오픈채팅 open.kakao.com/o/spyAz9Bi 에서 이전)
     // Round 167 (2026-08-20) — 카카오 정본을 오픈채팅으로 이전 (사용자 지시).
-    //   shortlinks 294행 DB 교체 완료 — 이 값은 partner_slug 없는 경우의 폴백.
-    kakao: "https://open.kakao.com/o/sKsVE9Wg",
+    // 🔴 2026-11-30 — 카카오톡 채널(일반, 위서클 개인 카카오계정 개설, 사업자/전 직장 계정과 무관)
+    //   pf.kakao.com/_xouLiX 신설 → 1:1 채팅 직링크로 정본 이전. shortlinks kakao 652행 DB 동기
+    //   교체 완료(구 open.kakao.com/o/sKsVE9Wg 폐지). 이 값은 partner_slug 없는 경우의 폴백.
+    kakao: "https://pf.kakao.com/_xouLiX/chat",
     // 해외(en/ja/zh/대만)용 상담 채널 — 하늘안과 연결 계정(국제진료팀 운영).
     // 🔴 Round 146 — fallback 이 placeholder(https://line.me/)라서 env 미주입/ISR 스테일
     //   경로에서 **죽은 링크가 라이브에 노출**됐음(contact ×3 실측). fallback 자체를
