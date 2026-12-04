@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { PARTNER_CATEGORIES, getAllPartnerPostMetas } from "@/lib/partners";
+import { PARTNER_CATEGORIES, getAllPartnerPostMetas, type PartnerPostMeta } from "@/lib/partners";
 import { siteConfig, absoluteUrl } from "@/lib/site";
 import { kakaoTrackHrefSelf } from "@/lib/ctaLink";
 
@@ -35,7 +35,9 @@ const CATEGORY_COPY: Record<string, { subtitle: string; overline: string }> = {
 };
 
 export default async function WithPartnersHubPage() {
-  const all = await getAllPartnerPostMetas();
+  // Round 203 — 빌드→DB 커넥션 실패가 배포를 깨뜨리지 않게 한다. revalidate=60
+  //   이라 빈 목록이어도 런타임에서 60초 내 자동 복구된다.
+  const all = await getAllPartnerPostMetas().catch((): PartnerPostMeta[] => []);
 
   const countByCategory = new Map<string, number>();
   const coverByCategory = new Map<string, string | null>();

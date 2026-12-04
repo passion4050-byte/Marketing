@@ -7,7 +7,7 @@ import { ContactInquiryForm } from "@/components/ContactInquiryForm";
 import { breadcrumbLd } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
-import { getAllPartnerPostMetas } from "@/lib/partners";
+import { getAllPartnerPostMetas, type PartnerPostMeta } from "@/lib/partners";
 
 // Round 111 v3 (2026-07-02) — Editorial contact page.
 
@@ -48,9 +48,11 @@ const HOURS = [
 ];
 
 export default async function ContactPage() {
+  // Round 203 — 파트너 메타 쿼리(빌드→DB 커넥션) 실패가 /contact 프리렌더를
+  //   깨뜨리지 않게 한다. partnerPosts 는 총 글 수 집계에만 쓰인다.
   const [blogPosts, partnerPosts] = await Promise.all([
     getAllPosts(),
-    getAllPartnerPostMetas(),
+    getAllPartnerPostMetas().catch((): PartnerPostMeta[] => []),
   ]);
   const totalPosts = blogPosts.length + partnerPosts.length;
   return (
