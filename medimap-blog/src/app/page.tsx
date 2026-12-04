@@ -6,7 +6,7 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/schema";
 import { getAllPosts } from "@/lib/posts";
-import { getAllPartnerPostMetas } from "@/lib/partners";
+import { getAllPartnerPostMetas, type PartnerPostMeta } from "@/lib/partners";
 import { kakaoTrackHrefSelf } from "@/lib/ctaLink";
 import { koAlternates } from "@/lib/hreflang";
 
@@ -32,9 +32,12 @@ const CATEGORY_OVERLINE: Record<string, string> = {
 
 export default async function HomePage() {
   // Round 184 — 홈은 파트너 글의 개수와 커버 이미지만 쓴다. 본문 7.4MB 불필요.
+  // Round 203 — 빌드 프리렌더가 파트너 메타 쿼리(빌드→DB 커넥션) 실패로 홈을
+  //   통째로 깨뜨리지 않게 한다. `/all`·`/blog/[slug]` 와 동일 정책. 홈은
+  //   revalidate=60 이라 빈 목록이어도 런타임에서 60초 내 자동 복구된다.
   const [blogPosts, partnerPosts] = await Promise.all([
     getAllPosts(),
-    getAllPartnerPostMetas(),
+    getAllPartnerPostMetas().catch((): PartnerPostMeta[] => []),
   ]);
   const featured = blogPosts.find((p) => p.featured) ?? blogPosts[0];
   // Round 145c (감사 #13) — 홈 최신 목록 주제 중복 제거: 같은 주제(제목 앞 12자) 글이
