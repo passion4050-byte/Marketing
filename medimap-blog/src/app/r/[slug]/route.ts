@@ -89,8 +89,10 @@ export async function GET(
         ip_hash,
       });
     })();
-    // race against 800ms timeout
-    Promise.race([
+    // race against 800ms timeout — 기다린 뒤에 응답한다(2026-12-05).
+    // 기다리지 않으면 서버리스 함수가 응답 직후 멈춰 INSERT 가 사라진다(실측: 테스트 클릭 2건 미기록).
+    // 보통 수십 ms, 최악 800ms 만 늦어진다.
+    await Promise.race([
       click,
       new Promise<void>((res) => setTimeout(res, 800)),
     ]).catch(() => {
