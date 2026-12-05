@@ -10,6 +10,14 @@ import { detectAiCrawler } from "@/lib/crawler-detect";
 const GENERIC_BOT_RE =
   /bot|crawl|spider|preview|scrap|python|curl|wget|httpclient|headless|phantom|lighthouse|monitor|slurp|mj12|facebookexternalhit|kakaotalk-scrap|whatsapp|telegram|slack|discord/i;
 
+/** ?from= 값(파트너 사이트가 붙이는 출처). 길이 · 문자를 제한해 로그 오염을 막는다 */
+function fromParam(req: NextRequest): string | null {
+  const v = req.nextUrl.searchParams.get("from");
+  if (!v) return null;
+  const clean = v.slice(0, 200).replace(/[^\w\-./:?=&%#가-힣]/g, "");
+  return clean ? `from:${clean}` : null;
+}
+
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
@@ -74,7 +82,9 @@ export async function GET(
         shortlink_id: shortlinkId!,
         tenant_id: tenantId!,
         user_agent: req.headers.get("user-agent"),
-        referer: req.headers.get("referer"),
+        // 파트너 사이트는 noreferrer · strict-origin 이라 referer 에 글 주소가 안 온다.
+        // 링크에 ?from=<글 주소 또는 위치> 를 붙이면 그 값을 남긴다(어느 글에서 상담으로 이어졌는지).
+        referer: fromParam(req) ?? req.headers.get("referer"),
         country: req.headers.get("x-vercel-ip-country"),
         ip_hash,
       });
