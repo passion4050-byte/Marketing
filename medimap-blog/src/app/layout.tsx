@@ -91,6 +91,8 @@ export default function RootLayout({
             `font-display: swap` so system Korean fonts render immediately. */}
         <link rel="stylesheet" href={PRETENDARD_HREF} />
         <link rel="stylesheet" href={FRAUNCES_HREF} />
+        {/* WECIRCLE HUB 수집(방문동선·문의연결). data-site = HUB tenants.slug */}
+        <script defer src="https://hub.wecircle.co.kr/o.js" data-site="wecircle-geo" />
       </head>
       <body className="flex min-h-screen flex-col bg-[#FAFAF7] text-stone-900 antialiased">
         <PublicChrome header={<Header />} footer={<Footer />}>
