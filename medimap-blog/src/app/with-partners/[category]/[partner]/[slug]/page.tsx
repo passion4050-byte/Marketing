@@ -140,7 +140,8 @@ export default async function PartnerPostPage({ params }: PageProps) {
   //   cheapest way to raise the internal-link count on URLs Google discovered but
   //   never crawled.
   const relatedPosts = partnerPosts
-    .filter((p) => p.slug !== slug)
+    // 2026-12-12 — noindex 글은 관련 글 링크에서 뺀다(내부 링크를 색인 대상 글에 모은다).
+    .filter((p) => p.slug !== slug && p.slug !== post.slug && !p.noindex)
     .slice(0, 8);
 
   const ldJson = {
