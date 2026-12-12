@@ -587,6 +587,19 @@ export function extractFaqFromBody(body: string | null | undefined): { question:
     if (a.length < 20) continue;
     faqs.push({ question: q, answer: a });
   }
+  // 2026-12-12 — 「자주 묻는 질문」 H2 아래의 H3 질문도 추출한다(파트너 editorial 글 형식).
+  //   기존엔 질문형 H2 만 읽어 FAQ 블록의 H3 Q&A 가 스키마에서 빠졌다.
+  const faqSec = body.match(/<h2[^>]*>\s*자주 묻는 질문\s*<\/h2>([\s\S]*?)(?=<h2|$)/i);
+  if (faqSec) {
+    const re = /<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(faqSec[1]))) {
+      const q = m[1].replace(/<[^>]+>/g, '').trim();
+      const a = m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      if (!q || a.length < 20 || faqs.some((f) => f.question === q)) continue;
+      faqs.push({ question: q, answer: a });
+    }
+  }
   return faqs.slice(0, 8); // Google FAQ 권장 상한
 }
 
