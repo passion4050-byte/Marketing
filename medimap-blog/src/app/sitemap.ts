@@ -112,13 +112,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const partnerPostPages: MetadataRoute.Sitemap = partnerPosts
     .filter((p) => !p.noindex)
     .map((p) => {
-      const lastModified = new Date(p.published_at);
+      const published = new Date(p.published_at);
       return {
         url: absoluteUrl(
           `/with-partners/${p.partner_category}/${p.partner_slug}/${p.slug}`,
         ),
-        lastModified,
-        ...tier(lastModified),
+        // 2026-12-12 — 글을 고치면 lastmod 가 수정일로 바뀐다(우선순위 tier 는 발행일 기준 유지).
+        lastModified: new Date(p.modified_at),
+        ...tier(published),
       };
     });
 

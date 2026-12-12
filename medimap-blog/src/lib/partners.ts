@@ -108,6 +108,8 @@ export interface PartnerPost {
   excerpt: string;
   body: string;
   published_at: string;
+  /** 2026-12-12 — 마지막 수정일(YYYY-MM-DD). 글을 고친 뒤 dateModified·sitemap lastmod 에 쓴다. 없으면 published_at. */
+  modified_at: string;
   cover_image_url: string | null;
   cover_image_alt: string | null;
   /** Round 172 - crawl budget reclaim flag: excluded from sitemap + robots noindex. */
@@ -140,6 +142,7 @@ interface PartnerPostRow {
   keyword_text: string;
   published_at: string | null;
   created_at: string;
+  updated_at: string | null;
   cover_image_url: string | null;
   cover_image_alt: string | null;
   noindex: boolean | null;
@@ -150,7 +153,7 @@ const POST_SELECT = `
   gc.id, gc.tenant_id, t.name AS tenant_name,
   t.partner_slug, gc.partner_category,
   gc.slug, gc.title, gc.excerpt, gc.body, gc.keyword_text,
-  gc.published_at, gc.created_at,
+  gc.published_at, gc.created_at, gc.updated_at,
   gc.cover_image_url, gc.cover_image_alt,
   gc.noindex,
   gc.former_slug
@@ -179,7 +182,7 @@ const POST_SELECT_META = `
   gc.id, gc.tenant_id, t.name AS tenant_name,
   t.partner_slug, gc.partner_category,
   gc.slug, gc.title, gc.excerpt, left(gc.body, 1500) AS body, gc.keyword_text,
-  gc.published_at, gc.created_at,
+  gc.published_at, gc.created_at, gc.updated_at,
   gc.cover_image_url, gc.cover_image_alt,
   gc.noindex,
   gc.former_slug
@@ -230,6 +233,12 @@ function rowToPost(row: PartnerPostRow): PartnerPost | null {
     excerpt,
     body: row.body,
     published_at: toIsoDate(row.published_at ?? row.created_at),
+    // 수정일이 발행일보다 앞서면(발행 전 편집) 발행일을 쓴다.
+    modified_at: (() => {
+      const pub = toIsoDate(row.published_at ?? row.created_at);
+      const upd = row.updated_at ? toIsoDate(row.updated_at) : pub;
+      return upd > pub ? upd : pub;
+    })(),
     cover_image_url: row.cover_image_url,
     cover_image_alt: row.cover_image_alt,
     // Round 172 - crawl budget reclaim flag (sitemap exclusion + robots noindex)

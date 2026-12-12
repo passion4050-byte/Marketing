@@ -350,6 +350,40 @@
   .prose-medimap li,
   .db-html-content li { @apply my-2; word-break: keep-all; }
 
+  /* ── 파트너 editorial 글 컴포넌트 2026-12-12 — 요약 박스·회복 타임라인·본문 그림 캡션.
+     DB 본문(html)에서 class 로 부른다: <aside class="key-points">, <ol class="timeline">, <figure>. */
+  .db-html-content aside.key-points {
+    @apply my-8 border-l-2 border-stone-900 bg-stone-100/70 px-5 py-4 md:px-6 md:py-5;
+  }
+  .db-html-content aside.key-points .key-points-label {
+    @apply m-0 mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500;
+  }
+  .db-html-content aside.key-points ul { @apply my-0 list-none pl-0; }
+  .db-html-content aside.key-points li {
+    @apply relative my-1.5 pl-4 text-[15.5px] leading-[1.7] text-ink;
+  }
+  .db-html-content aside.key-points li::before {
+    content: ""; @apply absolute left-0 top-[0.78em] h-px w-2 bg-stone-500;
+  }
+  .db-html-content ol.timeline {
+    @apply my-8 list-none border-l border-stone-300 pl-0;
+    counter-reset: tl;
+  }
+  .db-html-content ol.timeline > li {
+    @apply relative my-0 py-3 pl-7 leading-[1.75];
+    counter-increment: tl;
+  }
+  .db-html-content ol.timeline > li::before {
+    content: ""; @apply absolute -left-[5px] top-[1.25em] h-[9px] w-[9px] rounded-full border border-stone-900 bg-white;
+  }
+  .db-html-content ol.timeline > li:last-child::before { @apply bg-stone-900; }
+  .db-html-content ol.timeline > li > strong { @apply mr-1 text-ink; }
+  .db-html-content figure:not(.post-hero) { @apply my-10; }
+  .db-html-content figure:not(.post-hero) img { @apply my-0 w-full h-auto; }
+  .db-html-content figure:not(.post-hero) figcaption {
+    @apply mt-2 border-t border-stone-200 pt-2 text-[12px] leading-[1.6] text-stone-500;
+  }
+
 }
 
 @layer utilities {
